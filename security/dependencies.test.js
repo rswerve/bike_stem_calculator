@@ -8,6 +8,17 @@ import { packages } from "../package-lock.json";
 
 const loadPackage = createRequire(__filename);
 
+test("Jest's DOM environment parses and serializes template content", () => {
+  const template = document.createElement("template");
+  const markup = "<p>Stack &amp; reach: <em>55 mm</em></p>";
+  template.innerHTML = markup;
+
+  expect(template.content.querySelector("p")?.textContent).toBe(
+    "Stack & reach: 55 mm",
+  );
+  expect(template.innerHTML).toBe(markup);
+});
+
 test("Jest coverage includes app source and excludes generated output", () => {
   const jestBin = loadPackage.resolve("jest/bin/jest");
   const { configs } = JSON.parse(

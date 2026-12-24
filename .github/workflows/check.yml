@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  # Pushing a ci/ branch validates an exact commit without opening a pull request.
+  push:
+    branches:
+      - "ci/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm ls --all > /dev/null
+      - run: npm audit
+      # The end-to-end tests run headless Chromium only.
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run check

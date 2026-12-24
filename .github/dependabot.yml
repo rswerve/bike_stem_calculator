@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Major updates stay out of the group, so each opens its own pull request.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
